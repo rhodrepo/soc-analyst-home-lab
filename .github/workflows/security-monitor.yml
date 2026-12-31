@@ -1,1 +1,22 @@
+name: SOC Security Monitoring
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'logs/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  security-analysis:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run security detection
+        run: python3 scripts/detect_bruteforce.py
